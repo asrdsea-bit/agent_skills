@@ -1,43 +1,44 @@
+const FACTS = [
+  {
+    label: 'دفتر مرکزی',
+    value: 'تبریز، خیابان شهید بهشتی (منصور)، خیابان شهید مدرس، پلاک ۶',
+  },
+  { label: 'ساعات کاری', value: 'شنبه تا چهارشنبه، ۹ تا ۱۸' },
+  { label: 'حوزه فعالیت', value: 'تبریز، سهند، منطقه آزاد ارس و تهران' },
+];
+
 export function ContactSection() {
   return (
-    <section className="section contact" id="contact" aria-labelledby="contact-title">
+    <section className="sec sec--contact" id="contact" aria-labelledby="contact-title">
       <div className="container">
-        <div className="contact__panel">
-          <div className="contact__copy">
-            <p className="eyebrow eyebrow--light">
-              <span className="eyebrow__dot" aria-hidden="true" />
-              گفت‌وگو درباره پروژه
-            </p>
-            <h2 className="section__title" id="contact-title">
+        <header className="sec__head">
+          <span className="sec__index">۰۵</span>
+          <span className="sec__kicker">تماس با روند</span>
+          <span className="sec__rule" aria-hidden="true" />
+          <span className="sec__meta">تبریز، ایران</span>
+        </header>
+
+        <div className="contact">
+          <div>
+            <h2 className="display" id="contact-title">
               زمین دارید؟ بیایید از پی شروع کنیم.
             </h2>
-            <p className="section__lead">
+            <p className="lede">
               کارشناسان روند در تبریز آماده‌ی بررسی زمین، برآورد سازه و ارائه برنامه
               زمانی اجرا هستند. اولین جلسه مشاوره بدون هزینه است.
             </p>
-            <div className="contact__actions">
-              <a className="btn btn--solid" href="tel:+984133000000" dir="ltr">
-                ۰۴۱ ۳۳۰۰ ۰۰۰۰
-              </a>
-              <a className="btn btn--ghost" href="mailto:studio@ravand.ir">
-                studio@ravand.ir
-              </a>
-            </div>
+            <a className="contact__phone" href="tel:+984135239229" dir="ltr">
+              +98 41 3523 9229
+            </a>
           </div>
 
           <dl className="contact__facts">
-            <div>
-              <dt>دفتر مرکزی</dt>
-              <dd>تبریز، خیابان ولیعصر، برج روند، طبقه ۷</dd>
-            </div>
-            <div>
-              <dt>ساعات کاری</dt>
-              <dd>شنبه تا چهارشنبه، ۹ تا ۱۸</dd>
-            </div>
-            <div>
-              <dt>کارگاه</dt>
-              <dd>شهرک صنعتی سهند، فاز ۲</dd>
-            </div>
+            {FACTS.map((fact) => (
+              <div key={fact.label}>
+                <dt>{fact.label}</dt>
+                <dd>{fact.value}</dd>
+              </div>
+            ))}
           </dl>
         </div>
       </div>

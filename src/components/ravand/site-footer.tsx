@@ -1,24 +1,41 @@
 export function SiteFooter() {
   return (
     <footer className="site-footer">
-      <div className="container site-footer__grid">
-        <div className="site-footer__brand">
-          <img src="/images/logo.png" alt="نشان روند" width={40} height={40} />
+      <div className="container">
+        <div className="site-footer__top">
           <div>
-            <strong>RAVAND</strong>
-            <span>معماری و سازه · تبریز، ایران</span>
+            <p className="site-footer__wordmark">RAVAND</p>
+            <p className="site-footer__tagline">
+              معماری و سازه · تبریز، ایران — از ایده تا سازه.
+            </p>
+          </div>
+
+          <div>
+            <h4>ناوبری</h4>
+            <nav className="site-footer__nav" aria-label="ناوبری پایین صفحه">
+              <a href="#about">درباره روند</a>
+              <a href="#projects">پروژه‌ها</a>
+              <a href="#certificates">گواهینامه‌ها</a>
+              <a href="#organization">سازمان</a>
+              <a href="#contact">تماس</a>
+            </nav>
+          </div>
+
+          <div>
+            <h4>تماس</h4>
+            <a className="site-footer__phone" href="tel:+984135239229" dir="ltr">
+              +98 41 3523 9229
+            </a>
+            <p className="site-footer__address">
+              تبریز، خیابان شهید بهشتی (منصور)، خیابان شهید مدرس، پلاک ۶
+            </p>
           </div>
         </div>
 
-        <nav className="site-footer__nav" aria-label="ناوبری پایین صفحه">
-          <a href="#projects">پروژه‌ها</a>
-          <a href="#about">درباره روند</a>
-          <a href="#contact">تماس</a>
-        </nav>
-
-        <p className="site-footer__note">
-          ARCHITECTURE + CIVIL — تمام حقوق محفوظ است.
-        </p>
+        <div className="site-footer__bottom">
+          <span>© ۱۴۰۴ شرکت معماری و سازه روند — تمام حقوق محفوظ است.</span>
+          <span>ARCHITECTURE + CIVIL</span>
+        </div>
       </div>
     </footer>
   );

@@ -1,57 +1,101 @@
+import { toFa } from '../../lib/fa';
+
 const PROJECTS = [
   {
-    title: 'برج مسکونی آرارات',
-    meta: 'مسکونی · ۱۸ طبقه · تبریز، ولیعصر',
-    image: '/images/sunset.jpg',
-    alt: 'برج مسکونی آرارات در نور غروب',
+    title: 'برج‌های مسکونی شمس تبریز',
+    meta: 'مسکونی · ۵۰۰ واحد · تبریز، ایل‌گلی',
+    tag: 'مسکونی',
   },
   {
-    title: 'مجتمع صنعتی سهند',
-    meta: 'صنعتی · ۱۲٬۰۰۰ مترمربع · شهرک صنعتی',
-    image: '/images/site-frame.jpg',
-    alt: 'قاب بتنی مجتمع صنعتی سهند همراه با جرثقیل برجی',
+    title: 'مجتمع روند سهند',
+    meta: 'مسکونی · ۳۹۰ واحد · شهر جدید سهند',
+    tag: 'مسکونی',
   },
   {
-    title: 'اقامتگاه باغ‌شهر',
-    meta: 'مسکونی · ۶ واحد · باغمیشه',
-    image: '/images/rebar.jpg',
-    alt: 'شبکه آرماتوربندی فونداسیون پروژه باغ‌شهر',
+    title: 'مجتمع نیاوران',
+    meta: 'مسکونی · ۱۲۰ واحد · تبریز',
+    tag: 'مسکونی',
+  },
+  {
+    title: 'مجتمع مینا سعادت‌آباد',
+    meta: 'مسکونی · تهران',
+    tag: 'مسکونی',
+  },
+  {
+    title: 'مجتمع تجاری عتیق',
+    meta: 'تجاری · تبریز',
+    tag: 'تجاری',
+  },
+  {
+    title: 'شهرک مبلمان و لوازم خانگی تبریز',
+    meta: 'تجاری · تبریز',
+    tag: 'تجاری',
+  },
+  {
+    title: 'مجتمع تجاری زند',
+    meta: 'تجاری · تهران',
+    tag: 'تجاری',
+  },
+  {
+    title: 'کارخانه درب و پنجره uPVC',
+    meta: 'صنعتی · شهرک صنعتی سلیمی',
+    tag: 'صنعتی',
+  },
+  {
+    title: 'تونل متروی تبریز، قطعه ۳',
+    meta: 'زیرساخت · تبریز',
+    tag: 'زیرساخت',
+  },
+  {
+    title: 'روگذر شهید فهمیده',
+    meta: 'زیرساخت · تبریز',
+    tag: 'زیرساخت',
   },
 ];
 
 export function ProjectsSection() {
   return (
-    <section className="section projects" id="projects" aria-labelledby="projects-title">
+    <section className="sec sec--projects" id="projects" aria-labelledby="projects-title">
       <div className="container">
-        <div className="section__head">
-          <div>
-            <p className="eyebrow">
-              <span className="eyebrow__dot" aria-hidden="true" />
-              پروژه‌های منتخب
-            </p>
-            <h2 className="section__title" id="projects-title">
+        <header className="sec__head">
+          <span className="sec__index">۰۲</span>
+          <span className="sec__kicker">پروژه‌های منتخب</span>
+          <span className="sec__rule" aria-hidden="true" />
+          <span className="sec__meta">تبریز · سهند · ارس · تهران</span>
+        </header>
+
+        <div className="projects__layout">
+          <div className="projects__aside">
+            <h2 className="display display--sm" id="projects-title">
               سازه‌هایی که ایستاده‌اند.
             </h2>
-          </div>
-          <p className="section__lead section__lead--aside">
-            از برج‌های مسکونی تا سالن‌های صنعتی؛ هر پروژه با همان دقتی اجرا شده که در
-            نقشه‌اش کشیده شده است.
-          </p>
-        </div>
+            <p className="lede">
+              از برج‌های مسکونی و مجموعه‌های تجاری تا کارخانه و تونل مترو؛ هر پروژه با
+              همان دقتی اجرا شده که در نقشه‌اش کشیده شده است.
+            </p>
 
-        <div className="projects__grid">
-          {PROJECTS.map((project, index) => (
-            <article className="project-card" key={project.title}>
-              <div className="project-card__media">
-                <img src={project.image} alt={project.alt} loading="lazy" />
-                <span className="project-card__index">{`۰${index + 1}`}</span>
-              </div>
-              <div className="project-card__body">
-                <h3>{project.title}</h3>
-                <p>{project.meta}</p>
-              </div>
-            </article>
-          ))}
+            <figure className="projects__figure">
+              <img
+                src="/images/sunset.jpg"
+                alt="برج مسکونی روند در نور غروب"
+                loading="lazy"
+              />
+              <figcaption>پروژه مسکونی روند · تبریز</figcaption>
+            </figure>
+          </div>
+
+          <ol className="ledger">
+            {PROJECTS.map((project, index) => (
+              <li className="ledger__row" key={project.title}>
+                <span className="ledger__index">{toFa(index + 1)}</span>
+                <div className="ledger__body">
+                  <h3>{project.title}</h3>
+                  <p>{project.meta}</p>
+                </div>
+                <span className="ledger__tag">{project.tag}</span>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>

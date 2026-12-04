@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 
 const LINKS = [
-  { href: '#projects', label: 'پروژه‌ها' },
-  { href: '#about', label: 'درباره روند' },
-  { href: '#contact', label: 'تماس' },
+  { href: '#about', label: 'درباره روند', index: '۰۱' },
+  { href: '#projects', label: 'پروژه‌ها', index: '۰۲' },
+  { href: '#certificates', label: 'گواهینامه‌ها', index: '۰۳' },
+  { href: '#organization', label: 'سازمان', index: '۰۴' },
+  { href: '#contact', label: 'تماس', index: '۰۵' },
 ];
 
 type SiteHeaderProps = {
@@ -12,20 +14,29 @@ type SiteHeaderProps = {
 
 export function SiteHeader({ introRevealed }: SiteHeaderProps) {
   const [scrolled, setScrolled] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 32);
+    const hero = document.getElementById('hero');
+    const onScroll = () => {
+      setScrolled(window.scrollY > 32);
+      setPastHero(hero ? hero.getBoundingClientRect().bottom <= 80 : false);
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }, []);
 
   return (
     <header
       className={`site-header${scrolled ? ' is-scrolled' : ''}${
-        introRevealed ? ' is-ready' : ''
-      }`}
+        pastHero ? ' is-past-hero' : ''
+      }${introRevealed ? ' is-ready' : ''}`}
     >
       <a className="site-header__brand" href="#hero" aria-label="روند، بازگشت به ابتدای صفحه">
         <img src="/images/logo.png" alt="" width={34} height={34} />
@@ -38,13 +49,14 @@ export function SiteHeader({ introRevealed }: SiteHeaderProps) {
       <nav className="site-header__nav" aria-label="ناوبری اصلی">
         {LINKS.map((link) => (
           <a key={link.href} href={link.href}>
+            <i aria-hidden="true">{link.index}</i>
             {link.label}
           </a>
         ))}
       </nav>
 
       <div className="site-header__actions">
-        <a className="btn btn--ghost site-header__cta" href="#contact">
+        <a className="btn btn--line site-header__cta" href="#contact">
           شروع گفت‌وگو
         </a>
         <button
@@ -64,6 +76,7 @@ export function SiteHeader({ introRevealed }: SiteHeaderProps) {
         <div className="site-header__drawer" id="site-menu">
           {LINKS.map((link) => (
             <a key={link.href} href={link.href} onClick={() => setMenuOpen(false)}>
+              <i aria-hidden="true">{link.index}</i>
               {link.label}
             </a>
           ))}

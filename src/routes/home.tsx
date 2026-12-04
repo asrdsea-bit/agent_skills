@@ -4,6 +4,8 @@ import { SiteHeader } from '../components/ravand/site-header';
 import { HeroConstruction } from '../components/ravand/hero-construction';
 import { AboutSection } from '../components/ravand/about-section';
 import { ProjectsSection } from '../components/ravand/projects-section';
+import { CertificatesSection } from '../components/ravand/certificates-section';
+import { OrgChartSection } from '../components/ravand/org-chart-section';
 import { ContactSection } from '../components/ravand/contact-section';
 import { SiteFooter } from '../components/ravand/site-footer';
 
@@ -26,6 +28,8 @@ export function HomePage() {
         <HeroConstruction introRevealed={introRevealed} />
         <AboutSection />
         <ProjectsSection />
+        <CertificatesSection />
+        <OrgChartSection />
         <ContactSection />
       </main>
       <SiteFooter />

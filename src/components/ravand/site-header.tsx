@@ -15,13 +15,16 @@ type SiteHeaderProps = {
 export function SiteHeader({ introRevealed }: SiteHeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [pastHero, setPastHero] = useState(false);
+  const [onFace, setOnFace] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const hero = document.getElementById('hero');
+    const face = document.getElementById('hero-face');
     const onScroll = () => {
       setScrolled(window.scrollY > 32);
       setPastHero(hero ? hero.getBoundingClientRect().bottom <= 80 : false);
+      setOnFace(face ? face.getBoundingClientRect().bottom > 80 : false);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -35,10 +38,10 @@ export function SiteHeader({ introRevealed }: SiteHeaderProps) {
   return (
     <header
       className={`site-header${scrolled ? ' is-scrolled' : ''}${
-        pastHero ? ' is-past-hero' : ''
-      }${introRevealed ? ' is-ready' : ''}`}
+        onFace ? ' is-on-face' : ''
+      }${pastHero ? ' is-past-hero' : ''}${introRevealed ? ' is-ready' : ''}`}
     >
-      <a className="site-header__brand" href="#hero" aria-label="روند، بازگشت به ابتدای صفحه">
+      <a className="site-header__brand" href="#hero-face" aria-label="روند، بازگشت به ابتدای صفحه">
         <img src="/images/logo.png" alt="" width={34} height={34} />
         <span className="site-header__brand-text">
           <strong>RAVAND</strong>

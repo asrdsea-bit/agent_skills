@@ -175,9 +175,9 @@ export function HeroConstruction({ introRevealed }: HeroConstructionProps) {
             {fallback ? (
               <div className="hero__stage is-active">
                 <p className="hero__eyebrow">{STAGES[0].label}</p>
-                <h1 id="hero-title" className="hero__title">
+                <h2 id="hero-title" className="hero__title">
                   {STAGES[0].title}
-                </h1>
+                </h2>
                 <div className="hero__actions">
                   <a className="btn btn--solid" href="#projects">
                     تماشای پروژه‌ها
@@ -198,9 +198,9 @@ export function HeroConstruction({ introRevealed }: HeroConstructionProps) {
                   >
                     <p className="hero__eyebrow">{item.label}</p>
                     {index === 0 ? (
-                      <h1 id="hero-title" className="hero__title">
+                      <h2 id="hero-title" className="hero__title">
                         {item.title}
-                      </h1>
+                      </h2>
                     ) : (
                       <h2 className="hero__title hero__title--stage">{item.title}</h2>
                     )}

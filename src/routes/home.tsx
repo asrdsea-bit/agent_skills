@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Intro } from '../components/ravand/intro';
 import { SiteHeader } from '../components/ravand/site-header';
+import { HeroFace } from '../components/ravand/hero-face';
 import { HeroConstruction } from '../components/ravand/hero-construction';
 import { AboutSection } from '../components/ravand/about-section';
 import { ProjectsSection } from '../components/ravand/projects-section';
@@ -25,6 +26,7 @@ export function HomePage() {
       <Intro onDone={() => setIntroRevealed(true)} />
       <SiteHeader introRevealed={introRevealed} />
       <main id="main">
+        <HeroFace introRevealed={introRevealed} />
         <HeroConstruction introRevealed={introRevealed} />
         <AboutSection />
         <ProjectsSection />
